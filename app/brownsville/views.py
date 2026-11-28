@@ -1,6 +1,8 @@
 from django.shortcuts import render, get_object_or_404
 from brownsville.models import Listing
 from django.db.models import Q
+from django.views.generic import RedirectView
+
 # Create your views here.
 def home(request):
     residential = Listing.objects.exclude(
@@ -18,3 +20,5 @@ def listing(request, id):
     except:
         return redirect("")
     return render(request, "listing.html", {"listing": listing})
+
+favicon_view = RedirectView.as_view(url='/static/favicon.ico', permanent=True)

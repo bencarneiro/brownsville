@@ -15,11 +15,13 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from brownsville.views import home, listing
+from django.urls import path, re_path
+from brownsville.views import *
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("",home, name="home"),
-    path("listing/<int:id>/",listing, name="listing")
+    path("listing/<int:id>/",listing, name="listing"),
+    re_path(r'^favicon\.ico$', favicon_view),
+
 ]
